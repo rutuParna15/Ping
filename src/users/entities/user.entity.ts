@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, PrimaryGeneratedColumn, ManyToMany } from "typeorm";
+import { Group } from 'src/groups/entities/group.entity';
 
 @Entity()
 export class User {
@@ -16,4 +17,7 @@ export class User {
 
     @Column({ default: 'user' })
     role: 'user' | 'admin';
+
+    @ManyToMany(type => Group, (group) => group.members)
+    groups: Group[];
 }

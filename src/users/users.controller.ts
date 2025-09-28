@@ -1,7 +1,8 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe, UseGuards, Request } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { AuthGuard } from '@nestjs/passport';
 
 @Controller('users')
 export class UsersController {
@@ -33,5 +34,18 @@ export class UsersController {
   @Delete(':id')
   remove(@Param('id') id: number) {
     return this.usersService.remove(id);
+  }
+}
+
+@Controller(' ')
+export class ProfileController {
+  // ✅ This route is protected by JWT
+  @UseGuards(AuthGuard('jwt'))
+  @Get()
+  getProfile(@Request() req) {
+    return {
+      message: 'Protected route access granted!',
+      user: req.user, // contains { userId, email } from jwt.strategy.ts
+    };
   }
 }
